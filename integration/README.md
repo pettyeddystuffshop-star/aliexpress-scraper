@@ -16,4 +16,8 @@ RAPIDAPI_KEY=<key> node integration/aliexpress-omkar.js --dry-run
 RAPIDAPI_KEY=<key> SHEET_ID=<id> node integration/aliexpress-omkar.js
 ```
 
-Sheet mode needs Node 18+, `npm install googleapis` and `service-account.json`. In GitHub Actions, store `RAPIDAPI_KEY`, `SHEET_ID` and the service account JSON as repository secrets. `PER_KEYWORD` (default 3) sets how many products are checked per keyword: 8 searches + 24 product calls = 32 calls per run, about 960 a month if run daily.
+Sheet mode needs Node 18+, `npm install googleapis` and `service-account.json`. In GitHub Actions, store `RAPIDAPI_KEY`, `SHEET_ID` and the service account JSON as repository secrets. `PER_KEYWORD` (default 3) sets how many products are checked per keyword: 8 searches + 24 product calls = 32 calls per run. Run weekly, that is about 140 calls a month (a retry can add a few), which fits the free plan's 1,000.
+
+## Weekly schedule
+
+`.github/workflows/weekly-aliexpress.yml` runs the feed every Monday at 13:00 UTC (8 AM New York) and can also be started by hand from the Actions tab. It needs three repository secrets: `RAPIDAPI_KEY`, `SHEET_ID` and `GOOGLE_SERVICE_ACCOUNT_JSON` (the whole service account file).

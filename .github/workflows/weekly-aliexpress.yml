@@ -1,0 +1,25 @@
+name: Weekly AliExpress feed
+
+on:
+  schedule:
+    - cron: '0 13 * * 1' # Mondays 13:00 UTC (8 AM New York in winter)
+  workflow_dispatch:
+
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-save googleapis
+      - name: Write service account file
+        run: printf '%s' "$GOOGLE_SERVICE_ACCOUNT_JSON" > service-account.json
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+      - name: Append rows to the Research Hub
+        run: node integration/aliexpress-omkar.js
+        env:
+          RAPIDAPI_KEY: ${{ secrets.RAPIDAPI_KEY }}
+          SHEET_ID: ${{ secrets.SHEET_ID }}
