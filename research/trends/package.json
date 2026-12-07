@@ -1,0 +1,7 @@
+{
+  "name": "research-hub-trends",
+  "private": true,
+  "description": "Weekly Google Trends collector for the Research Hub",
+  "scripts": { "start": "node trends.js", "dry-run": "node trends.js --dry-run" },
+  "dependencies": { "google-trends-api": "^4.9.2", "googleapis": "^144.0.0" }
+}

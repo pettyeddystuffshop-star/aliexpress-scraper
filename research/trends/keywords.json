@@ -1,0 +1,10 @@
+{
+  "Cat Trees": ["cat tree", "cat tower"],
+  "Dog Beds": ["orthopedic dog bed", "calming dog bed"],
+  "GPS Tracking Devices": ["dog gps tracker", "cat gps tracker"],
+  "Grooming Tools": ["pet grooming vacuum", "dog nail grinder"],
+  "Smart Feeders": ["automatic cat feeder", "automatic dog feeder"],
+  "Smart Litter Boxes": ["self cleaning litter box", "automatic litter box"],
+  "Smart Fountains": ["cat water fountain", "dog water fountain"],
+  "Interactive Toys": ["interactive cat toy", "interactive dog toy"]
+}
