@@ -2,7 +2,7 @@ name: Weekly Google Trends
 
 on:
   schedule:
-    - cron: '0 13 * * 1'   # Mondays 13:00 UTC = 8 AM New York (9 AM during daylight time)
+    - cron: '23 12 * * 1'  # Mondays 12:23 UTC = 7:23 AM New York; off the top of the hour, which GitHub may skip under load
   workflow_dispatch: {}
 
 permissions:
